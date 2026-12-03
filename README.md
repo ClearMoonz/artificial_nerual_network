@@ -23,16 +23,6 @@ python -m venv .venv
 
 安装后也可以双击 [启动 Hopfield 沙箱](hopfield_sandbox/启动Hopfield沙箱.cmd)，或用 [启动三神经元 BM](hopfield_sandbox/启动三神经元BM.cmd) 直接打开热平衡实验。
 
-## 实验文档
-
-| 文档 | 内容 |
-| --- | --- |
-| [沙箱总说明](hopfield_sandbox/README.md) | 三个实验页面、启动方式、代码与结果文件 |
-| [完整演示操作指南](hopfield_sandbox/演示操作指南.md) | Hopfield、TSP和BM的连续演示顺序 |
-| [BM运行与热平衡说明](hopfield_sandbox/BM运行与热平衡说明.md) | 默认网络、更新公式、8状态热平衡与结果 |
-| [BM简短演示稿](hopfield_sandbox/BM演示说明.md) | 约2分钟的操作与配音 |
-| [BM可视化说明页](hopfield_sandbox/BM运行说明.html) | 启动、运行流程和热平衡结果 |
-
 ## 来源与许可
 
 `batch_backpropagation` 基于 [seanwu1105/neural-network-sandbox](https://github.com/seanwu1105/neural-network-sandbox) 扩展，保留原 MIT [LICENSE](batch_backpropagation/LICENSE) 和 [上游说明](batch_backpropagation/UPSTREAM_README.md)。
