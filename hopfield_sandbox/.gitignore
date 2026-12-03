@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.idea/
+results/last_session.json
+results/startup.log
+results/native_fault.log
+results/bm_session.json
