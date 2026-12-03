@@ -26,4 +26,3 @@ python -m venv .venv
 ## 来源与许可
 
 `batch_backpropagation` 基于 [seanwu1105/neural-network-sandbox](https://github.com/seanwu1105/neural-network-sandbox) 扩展，保留原 MIT [LICENSE](batch_backpropagation/LICENSE) 和 [上游说明](batch_backpropagation/UPSTREAM_README.md)。
-仓库中其他自编内容暂未单独指定开源许可证。
