@@ -1,28 +1,40 @@
-# artificial_nerual_network
+# Classical Neural Networks Lab
 
-人工神经网络课程实验：批量反向传播、优化算法可视化，以及Hopfield、TSP和三神经元BM。
+**English** · [简体中文](README.zh-CN.md)
 
-| 子项目 | 内容 | 运行入口 |
+Interactive Python and Qt experiments for exploring classical neural networks and numerical optimization. Step through weight updates, compare optimization paths, and see how energy-based models recover noisy patterns, find routes, and sample states.
+
+![Side-by-side comparison of three optimization algorithms](optimization_visualizer/results/comparison.gif)
+
+## Experiments
+
+| Experiment | What you can explore | Entry point |
 | --- | --- | --- |
-| [batch_backpropagation](batch_backpropagation/) | 三层前馈网络、批量 BP、单极性/双极性 sigmoid、XOR 验证 | `python exercise45.py` |
-| [optimization_visualizer](optimization_visualizer/) | 最速下降、牛顿法、Fletcher–Reeves 共轭梯度，二维/三维轨迹 | `python gradient_descent_visualizer/main.py` |
-| [hopfield_sandbox](hopfield_sandbox/) | 离散Hopfield、连续Hopfield–Tank的TSP，以及三神经元BM热平衡可视化 | `python main.py`；BM直接入口 `python main.py --bm` |
+| [Batch backpropagation](batch_backpropagation/README.md) | Train a three-layer network on XOR with unipolar or bipolar sigmoid activations. Inspect the loss curves and export experiment data. | `python exercise45.py` |
+| [Optimization visualizer](optimization_visualizer/README.md) | Compare steepest descent, Newton's method, and Fletcher–Reeves conjugate gradient. Step through synchronized 2D contours and 3D trajectories. | `python gradient_descent_visualizer/main.py` |
+| [Hopfield and Boltzmann sandbox](hopfield_sandbox/README.md) | Restore noisy patterns with a discrete Hopfield network, explore the traveling salesman problem (TSP) with a continuous Hopfield–Tank network, and compare samples from a three-neuron Boltzmann machine with its exact equilibrium distribution. | `python main.py` |
 
-## 安装与运行
+Run each entry point from its experiment directory after installing the dependencies listed in that experiment's README. The desktop interfaces use Chinese labels.
 
-在仓库根目录进入要运行的子项目，按对应 README 安装依赖。建议为每个子项目创建独立的 Python 虚拟环境。
+## Experiment results
 
-在 Windows 上首次运行 Hopfield 沙箱时，在仓库根目录打开 PowerShell，执行以下命令。
+- **Optimization.** On the same quadratic objective, from the same starting point and with a gradient-norm threshold of `1e-6`, steepest descent, Newton's method, and Fletcher–Reeves conjugate gradient reached the stopping criterion in **19, 1, and 2 iterations**, respectively. [Recorded results](optimization_visualizer/results/教材验证/验证汇总.md)
+- **Traveling salesman problem.** In the recorded 8-city example, the best valid route matched the exact Held–Karp optimum. In the 10-city example, the best valid route was about **42% longer** than the optimum. [8-city preview](hopfield_sandbox/results/tsp-eight-cities.png) · [Experiment settings and results](hopfield_sandbox/README.md#默认验证结果)
+- **Boltzmann machine.** Compare the sampled frequencies of all eight states with the exact thermal equilibrium probabilities. [Equilibrium preview](hopfield_sandbox/results/bm-thermal-equilibrium.png) · [Recorded data](hopfield_sandbox/results/bm_verified_experiments.json)
 
-```powershell
+## Quick start on Windows
+
+From the repository root, open PowerShell and launch the Hopfield sandbox.
+
+~~~powershell
 cd hopfield_sandbox
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe main.py
-```
+~~~
 
-安装后也可以双击 [启动 Hopfield 沙箱](hopfield_sandbox/启动Hopfield沙箱.cmd)，或用 [启动三神经元 BM](hopfield_sandbox/启动三神经元BM.cmd) 直接打开热平衡实验。
+Add `--bm` to the last command to open the Boltzmann machine directly. After setup, you can also double-click [Launch Hopfield Sandbox](hopfield_sandbox/启动Hopfield沙箱.cmd) or [Launch Three-Neuron Boltzmann Machine](hopfield_sandbox/启动三神经元BM.cmd).
 
-## 来源与许可
+## Credits and license
 
-`batch_backpropagation` 基于 [seanwu1105/neural-network-sandbox](https://github.com/seanwu1105/neural-network-sandbox) 扩展，保留原 MIT [LICENSE](batch_backpropagation/LICENSE) 和 [上游说明](batch_backpropagation/UPSTREAM_README.md)。
+The batch backpropagation experiment extends [seanwu1105/neural-network-sandbox](https://github.com/seanwu1105/neural-network-sandbox). Its original [MIT license](batch_backpropagation/LICENSE) and [upstream README](batch_backpropagation/UPSTREAM_README.md) are included. The experiment READMEs list their textbook and paper references.
