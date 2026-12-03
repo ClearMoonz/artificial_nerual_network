@@ -19,7 +19,6 @@ python -m unittest test_batch_bp -v
 ```
 
 `results/` 保留已有实验结果和界面预览，`docs/` 保存原实验资料。
-完整算法约定及本机开发记录见 [技术路线与使用说明](技术路线与使用说明.md)，其中的旧目录和解释器路径为原环境记录。
 
 基于 [Neural Network Sandbox](https://github.com/seanwu1105/neural-network-sandbox) 扩展。
 原项目说明见 [UPSTREAM_README.md](UPSTREAM_README.md)，MIT 许可见 [LICENSE](LICENSE)。
